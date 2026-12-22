@@ -6,4 +6,4 @@ async function connectDB()
     console.log("MongoDB Connected");
 }
 
-module.exports('MongoDB Connected');
+module.exports = connectDB;
