@@ -1,13 +1,10 @@
 const express = require('express');
-const Task = require('./models/Task');
-require('./models/User');
+const helmet = require('helmet');
 
 const app = express();
-app.use(express.json());
-
-app.get('api/tasks', async(req, res) => {
-    const tasks = await Task.find().populate('owner', 'name');
-    res.json(tasks);
-});
+app.use(helmet());
+app.use(express.json({limit: '10kb'}));
+app.use('/api', require('./router'));
+app.use(require(('./middleware/error')));
 
 module.exports = app;
