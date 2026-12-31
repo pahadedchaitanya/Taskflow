@@ -1,9 +1,15 @@
 require('dotenv').config();
-const app = require('./app');
-const connectDB = require('./config/db');
+const mongoose = require('mongoose');
+const app = require('/app');
 
-connectDB().then(() => app.listen(process.env.PORT || 3000,
-                () => console.log('Server Running')))
-            .catch((err) => {
-                console.error(err); process.exit(1);
-            });
+for (const key of ['MONGODB_URI', 'JWT_SECRET', 'INTERNAL_KEY'])
+{
+    if (!process.env[key]) 
+        throw new Error(`${key} is not set`);
+}
+
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => app.listen(process.env.PORT || 3000,
+        () => console.log('API running'))).catch((err) => { 
+            console.error(err); process.exit(1); 
+        });
